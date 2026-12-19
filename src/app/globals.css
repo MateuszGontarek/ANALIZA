@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --fg: #1c1b19;
+  --muted: #6b675f;
+  --line: #e4e1da;
+  --accent: #3b4fd8;
+  --accent-soft: #eef0fd;
+  --def: #2563eb;
+  --tw: #7c3aed;
+  --proof: #64748b;
+  --ex: #059669;
+  --note: #d97706;
+  --ok: #16a34a;
+  --bad: #dc2626;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416;
+    --panel: #1b1d21;
+    --fg: #e8e6e1;
+    --muted: #9a968d;
+    --line: #2c2f35;
+    --accent: #8b9bff;
+    --accent-soft: #23284a;
+    --def: #60a5fa;
+    --tw: #a78bfa;
+    --proof: #94a3b8;
+    --ex: #34d399;
+    --note: #fbbf24;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+}
+
+html { scroll-padding-top: 5rem; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- rendered markdown ---------- */
+.prose { line-height: 1.65; font-size: 1rem; }
+.prose h2 { font-size: 1.35rem; font-weight: 700; margin: 2.2rem 0 0.8rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
+.prose h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .5rem; }
+.prose p { margin: .6rem 0; }
+.prose ul { list-style: disc; padding-left: 1.4rem; margin: .5rem 0; }
+.prose ol { list-style: decimal; padding-left: 1.4rem; margin: .5rem 0; }
+.prose li { margin: .2rem 0; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose table { border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: .35rem .7rem; text-align: left; }
+.prose th { background: var(--accent-soft); }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.prose strong { font-weight: 650; }
+
+.block { border: 1px solid var(--line); border-left: 4px solid var(--c, var(--line)); background: var(--panel); border-radius: 10px; padding: .75rem 1rem; margin: 1rem 0; }
+.block .block-head { font-size: .95rem; color: var(--c); margin-bottom: .2rem; display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.block .block-body > :first-child { margin-top: .2rem; }
+.block .block-body > :last-child { margin-bottom: 0; }
+.block-def { --c: var(--def); }
+.block-tw, .block-lemat, .block-wniosek, .block-fakt { --c: var(--tw); }
+.block-przyklad, .block-metoda { --c: var(--ex); }
+.block-uwaga { --c: var(--note); }
+.block-dowod, .block-rozwiazanie { --c: var(--proof); }
+.block-wskazowka { --c: var(--note); }
+.block-odpowiedz { --c: var(--ex); }
+details.block > summary { cursor: pointer; list-style: none; margin: 0; }
+details.block > summary::-webkit-details-marker { display: none; }
+details.block > summary::before { content: "▸"; display: inline-block; margin-right: .35rem; transition: transform .15s; }
+details.block[open] > summary::before { transform: rotate(90deg); }
+details.block:not([open]) { padding-top: .55rem; padding-bottom: .55rem; }
+.badge-required { font-style: normal; font-size: .72rem; font-weight: 600; background: var(--c); color: var(--panel); padding: .05rem .45rem; border-radius: 999px; }
+.block-required.block-dowod { --c: var(--tw); }
+
+/* items (zadania/pytania): statement is not wrapped in a block */
+.item-statement > :first-child { margin-top: 0; }
+
+@media print {
+  header, .no-print { display: none !important; }
+  details.block { display: block; }
+  details.block > *:not(summary) { display: block !important; }
+}
