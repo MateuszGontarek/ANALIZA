@@ -15,7 +15,7 @@ function shuffle<T>(a: T[]): T[] {
   return r;
 }
 
-export default function Drill({ cards, cats }: { cards: DrillCard[]; cats: Record<string, string> }) {
+export default function Drill({ cards, cats, hint }: { cards: DrillCard[]; cats: Record<string, string>; hint: string }) {
   const known = useStoredSet(KEYS.formulas);
   const [sel, setSel] = useState<string[]>([]);
   const [onlyUnknown, setOnlyUnknown] = useState(false);
@@ -94,7 +94,7 @@ export default function Drill({ cards, cats }: { cards: DrillCard[]; cats: Recor
                 <Html html={card.a} className="text-lg" />
               </div>
             ) : (
-              <p className="mt-4 text-sm text-muted">Policz na kartce, potem kliknij, by sprawdzić.</p>
+              <p className="mt-4 text-sm text-muted">{hint}</p>
             )}
           </div>
           <div className="no-print mt-3 flex gap-2">

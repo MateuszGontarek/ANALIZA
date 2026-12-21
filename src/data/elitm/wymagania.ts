@@ -1,0 +1,22 @@
+/** Lista „Pytania z teorii na egzamin pisemny” (Inf., 2011/12) z odnośnikami do dowodów w wykładach. */
+export const ZAGADNIENIA: { label: string; ref?: string; lecture?: number; note?: string }[] = [
+  { label: "Definicja formuły rachunku predykatów", ref: "formula-kwantyfikatorow", lecture: 2 },
+  { label: "Podział zbioru wyznacza relację równoważności", ref: "tw-podzial", lecture: 5 },
+  { label: "Jeśli X ~ Y, to P(X) ~ P(Y)", ref: "potegowe-rownoliczne", lecture: 7 },
+  { label: "Przeliczalność sumy i iloczynu dwóch zbiorów przeliczalnych", ref: "nxn", lecture: 7 },
+  { label: "Przeliczalna suma zbiorów przeliczalnych", ref: "suma-przeliczalna", lecture: 7 },
+  { label: "Jeśli istnieje funkcja z X na Y, to |Y| ≤ |X|", ref: "surjekcja-moc", lecture: 7 },
+  { label: "Podzbiór zbioru przeliczalnego jest przeliczalny lub skończony", ref: "podzbior-przeliczalnego", lecture: 7 },
+  { label: "Własności klas abstrakcji", ref: "tw-5-1", lecture: 5 },
+  { label: "Składanie i odwracanie relacji", ref: "w4-7", lecture: 4 },
+  { label: "Kiedy relacja odwrotna do funkcji jest funkcją", ref: "w4-11", lecture: 4 },
+  { label: "Składanie funkcji różnowartościowych i „na”", ref: "w4-12", lecture: 4 },
+  { label: "Tautologie rachunku predykatów – w którą stronę implikacja", ref: "w2-tautologie", lecture: 2 },
+  { label: "Własności obrazu", ref: "tw-4-7", lecture: 5 },
+  { label: "Własności przeciwobrazu", ref: "tw-4-8", lecture: 5 },
+  { label: "Konstrukcja liczb naturalnych i łączność dodawania", ref: "lacznosc-dodawania", lecture: 8 },
+  { label: "Konstrukcja liczb całkowitych", ref: "calkowite", lecture: 5 },
+  { label: "Konstrukcja liczb wymiernych", ref: "wymierne", lecture: 5 },
+  { label: "Twierdzenie Cantora", ref: "cantor", lecture: 7 },
+  { label: "Antynomia Russella", ref: "russell", lecture: 3 },
+];

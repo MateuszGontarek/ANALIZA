@@ -33,6 +33,18 @@
   }
 }
 
+/* kolor przewodni przedmiotu */
+[data-subject="elitm"] {
+  --accent: #0f766e;
+  --accent-soft: #e0f2ef;
+}
+@media (prefers-color-scheme: dark) {
+  [data-subject="elitm"] {
+    --accent: #17a398;
+    --accent-soft: #12332f;
+  }
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);

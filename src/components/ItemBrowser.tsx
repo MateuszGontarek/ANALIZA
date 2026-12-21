@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { Item } from "@/lib/content";
 import { useStoredSet } from "@/lib/storage";
+import { useSubject } from "./SubjectProvider";
 import Html from "./Html";
 
 const PART_STYLE: Record<string, string> = {
@@ -13,6 +14,7 @@ const PART_STYLE: Record<string, string> = {
 
 function ItemView({ item, store, showSet, doneLabel }: { item: Item; store: string; showSet: boolean; doneLabel: string }) {
   const [shown, setShown] = useState(0);
+  const subject = useSubject();
   const done = useStoredSet(store);
   const isDone = done.has(item.id);
   const next = item.parts[shown];
@@ -21,10 +23,11 @@ function ItemView({ item, store, showSet, doneLabel }: { item: Item; store: stri
       <header className="mb-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h3 className="font-semibold">{item.title}</h3>
         {showSet && (
-          <Link href={`/${store === "theory-done" ? "teoria" : "zadania"}/${item.set}`} className="text-xs text-muted hover:text-fg">
+          <Link href={`/${subject}/${store === "theory-done" ? "teoria" : "zadania"}/${item.set}`} className="text-xs text-muted hover:text-fg">
             {item.setTitle}
           </Link>
         )}
+        {item.repeat && <span className="rounded-full bg-accent-soft px-2 text-xs text-accent">powtarza się</span>}
         {item.lectures.length > 0 && <span className="text-xs text-muted">wykł. {item.lectures.join(", ")}</span>}
       </header>
       <Html html={item.statement} className="item-statement" />

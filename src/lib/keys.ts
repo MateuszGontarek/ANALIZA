@@ -7,3 +7,6 @@ export const KEYS = {
   proofs: "proofs-done",
   formulas: "formulas-known",
 };
+
+/** Ostatnio otwarty przedmiot (podświetlany na ekranie wyboru). */
+export const LAST_SUBJECT = "ostatni-przedmiot";

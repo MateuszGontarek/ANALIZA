@@ -1,4 +1,5 @@
 "use client";
+import type { Totals } from "@/lib/totals";
 import { KEYS, useStoredSet } from "@/lib/storage";
 
 function Bar({ label, value, total }: { label: string; value: number; total: number }) {
@@ -18,7 +19,7 @@ function Bar({ label, value, total }: { label: string; value: number; total: num
   );
 }
 
-export default function Progress({ totals }: { totals: { lectures: number; cards: number; proofs: number; theory: number; tasks: number; ids: { cards: string[]; proofs: string[]; theory: string[]; tasks: string[] } } }) {
+export default function Progress({ totals, proofsLabel }: { totals: Totals; proofsLabel: string }) {
   const l = useStoredSet(KEYS.lectures);
   const k = useStoredSet(KEYS.known);
   const p = useStoredSet(KEYS.proofs);
@@ -27,11 +28,11 @@ export default function Progress({ totals }: { totals: { lectures: number; cards
   const count = (s: { has: (id: string) => boolean }, ids: string[]) => ids.filter((i) => s.has(i)).length;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <Bar label="Przerobione wykłady" value={l.items.length} total={totals.lectures} />
-      <Bar label="Opanowane fiszki" value={count(k, totals.ids.cards)} total={totals.cards} />
-      <Bar label="Wymagane dowody" value={count(p, totals.ids.proofs)} total={totals.proofs} />
-      <Bar label="Pytania teoretyczne" value={count(th, totals.ids.theory)} total={totals.theory} />
-      <Bar label="Zadania" value={count(ta, totals.ids.tasks)} total={totals.tasks} />
+      <Bar label="Przerobione wykłady" value={count(l, totals.lectures)} total={totals.lectures.length} />
+      <Bar label="Opanowane fiszki" value={count(k, totals.cards)} total={totals.cards.length} />
+      <Bar label={proofsLabel} value={count(p, totals.proofs)} total={totals.proofs.length} />
+      <Bar label="Pytania teoretyczne" value={count(th, totals.theory)} total={totals.theory.length} />
+      <Bar label="Zadania" value={count(ta, totals.tasks)} total={totals.tasks.length} />
     </div>
   );
 }

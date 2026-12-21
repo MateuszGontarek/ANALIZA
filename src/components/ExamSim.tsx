@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import type { Item } from "@/lib/content";
+import type { Subject } from "@/data/subjects";
 import Html from "./Html";
 
 type Mode = "teoria" | "zadania";
@@ -14,13 +15,13 @@ function pick<T>(arr: T[], n: number): T[] {
   return r.slice(0, n);
 }
 
-export default function ExamSim({ theory, tasks }: { theory: Item[]; tasks: Item[] }) {
+export default function ExamSim({ theory, tasks, config }: { theory: Item[]; tasks: Item[]; config: Subject["exam"] }) {
   const [mode, setMode] = useState<Mode>("teoria");
   const pool = mode === "teoria" ? theory : tasks;
   const lectures = useMemo(() => [...new Set(pool.flatMap((i) => i.lectures))].sort((a, b) => a - b), [pool]);
   const [sel, setSel] = useState<number[]>([]);
-  const [count, setCount] = useState(5);
-  const [minutes, setMinutes] = useState(45);
+  const [count, setCount] = useState(config.teoria.count);
+  const [minutes, setMinutes] = useState(config.teoria.minutes);
   const [exam, setExam] = useState<Item[] | null>(null);
   const [end, setEnd] = useState(0);
   const [now, setNow] = useState(0);
@@ -62,12 +63,12 @@ export default function ExamSim({ theory, tasks }: { theory: Item[]; tasks: Item
               onClick={() => {
                 setMode(m);
                 setSel([]);
-                setCount(m === "teoria" ? 5 : 4);
-                setMinutes(m === "teoria" ? 45 : 120);
+                setCount(config[m].count);
+                setMinutes(config[m].minutes);
               }}
               className={`rounded-lg border px-4 py-2 font-medium ${mode === m ? "border-accent bg-accent-soft text-accent" : "border-line text-muted"}`}
             >
-              {m === "teoria" ? "Część teoretyczna" : "Część zadaniowa"}
+              {config[m].label}
             </button>
           ))}
         </div>
@@ -109,6 +110,8 @@ export default function ExamSim({ theory, tasks }: { theory: Item[]; tasks: Item
 
   const mm = Math.floor(left / 60000);
   const ss = Math.floor((left % 60000) / 1000);
+  const { grades } = config[mode];
+  const max = Math.max(...grades.map((g) => g.v));
   const total = Object.values(score).reduce((a, b) => a + b, 0);
 
   return (
@@ -134,7 +137,7 @@ export default function ExamSim({ theory, tasks }: { theory: Item[]; tasks: Item
       </div>
       {finished && (
         <p className="mb-4 rounded-lg bg-accent-soft px-4 py-2 text-sm">
-          Samoocena: <b>{total}</b> / {exam.length * 2} pkt (0 – źle, 1 – częściowo, 2 – dobrze).
+          Samoocena: <b>{total.toLocaleString("pl")}</b> / {(exam.length * max).toLocaleString("pl")} pkt. Oceń każdą odpowiedź przyciskami pod zadaniem.
         </p>
       )}
       <div className="space-y-5">
@@ -167,13 +170,13 @@ export default function ExamSim({ theory, tasks }: { theory: Item[]; tasks: Item
                   ))}
                 <div className="mt-3 flex items-center gap-2 text-sm">
                   Ocena:
-                  {[0, 1, 2].map((v) => (
+                  {grades.map(({ v, label }) => (
                     <button
                       key={v}
                       onClick={() => setScore({ ...score, [it.id]: v })}
                       className={`rounded-md border px-3 py-1 ${score[it.id] === v ? "border-accent bg-accent-soft text-accent" : "border-line"}`}
                     >
-                      {v}
+                      {label}
                     </button>
                   ))}
                 </div>

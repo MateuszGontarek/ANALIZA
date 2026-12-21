@@ -24,6 +24,13 @@ export function Pill({ children, tone = "muted" }: { children: React.ReactNode; 
   return <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${t}`}>{children}</span>;
 }
 
+export function LectureBadge({ status }: { status: string }) {
+  if (status === "gotowy") return null;
+  return (
+    <span className="shrink-0 rounded-full bg-amber-500/15 px-2 text-xs text-amber-700 dark:text-amber-300">{status === "planowany" ? "wkrótce" : "uzupełnienie"}</span>
+  );
+}
+
 export function Disclaimer() {
   return (
     <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
