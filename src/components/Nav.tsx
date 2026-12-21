@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/fiszki", label: "Fiszki" },
   { href: "/teoria", label: "Teoria" },
   { href: "/zadania", label: "Zadania" },
+  { href: "/wzory", label: "Wzory" },
   { href: "/metody", label: "Ściąga" },
   { href: "/egzamin", label: "Egzamin próbny" },
 ];

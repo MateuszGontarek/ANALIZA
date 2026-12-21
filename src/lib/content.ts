@@ -198,6 +198,7 @@ export function getPage(name: string): { title: string; html: string } | null {
 }
 
 export const TOPICS: Record<string, string> = {
+  funkcje: "Funkcje, funkcje odwrotne i cyklometryczne",
   kresy: "Kresy i liczby rzeczywiste",
   indukcja: "Indukcja",
   ciagi: "Granice ciągów",

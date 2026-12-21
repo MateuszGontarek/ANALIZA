@@ -5,4 +5,5 @@ export const KEYS = {
   tasks: "tasks-solved",
   theory: "theory-done",
   proofs: "proofs-done",
+  formulas: "formulas-known",
 };

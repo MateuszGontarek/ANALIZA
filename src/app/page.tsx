@@ -11,6 +11,7 @@ const TILES = [
   { href: "/fiszki", t: "Fiszki", d: "Definicje i twierdzenia do powtarzania z pamięci." },
   { href: "/teoria", t: "Pytania teoretyczne", d: "Pytania z dawnych egzaminów z odpowiedziami." },
   { href: "/zadania", t: "Zadania", d: "Egzaminy i zestawy: wskazówki krok po kroku i rozwiązania." },
+  { href: "/wzory", t: "Wzory: pochodne i całki", d: "Pochodne funkcji trygonometrycznych, cyklometrycznych, aˣ i odwracanie ich w całkach – z treningiem." },
   { href: "/metody", t: "Ściąga z metod", d: "Jak rozwiązywać typowe zadania egzaminacyjne." },
   { href: "/egzamin", t: "Egzamin próbny", d: "Losowy zestaw z limitem czasu i samooceną." },
 ];
