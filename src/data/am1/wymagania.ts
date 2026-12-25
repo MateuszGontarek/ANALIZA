@@ -12,6 +12,6 @@ export const WYMAGANE_DOWODY: { label: string; ref?: string; lecture?: number; n
   { label: "Warunek wystarczający istnienia ekstremum lokalnego II (Tw. 11.1)", ref: "tw-11-1", lecture: 11 },
   {
     label: "Główne twierdzenie rachunku całkowego",
-    note: "Pojawi się na jednym z wykładów 12–15 – dopiszemy po wykładzie.",
+    note: "Pojawi się na jednym z wykładów 13–15 – dopiszemy po wykładzie.",
   },
 ];

@@ -98,7 +98,7 @@ $\varphi=L-P$, sprawdź $\varphi(0)=0$ i $\varphi'>0$ dla $x>0$ ⇒ $\varphi>0$.
 Kresy zbioru wartości = porównanie ekstremów z granicami na końcach. Ćwiczenia: [2023 t2 z2](/zadania/egz-2023-2), [2016 z3](/zadania/egz-2016), [zestaw 7.6](/zadania/zestaw-07).
 :::
 
-## 8. Całki (wykłady 12–15 – materiał w toku)
+## 8. Całki (wykład 12; dalsza część po wykładach 13–15)
 
 :::metoda{title="Najczęstsze techniki z egzaminów"}
 - przez części: $\int fg'=fg-\int f'g$ ($\ln^nx$, $x^k e^x$, $e^{ax}\sin bx$ – dwa razy i równanie na $I$);
